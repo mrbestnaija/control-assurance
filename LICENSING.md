@@ -1,13 +1,47 @@
-# Licensing decision record — drafted 2026-10-06, NOT applied
+# Licensing decision record -- APPLIED 2026-10-06
 
-Operator instruction, verbatim 2026-10-06: *"change the apache to license that allow payment for customers"*.
+Operator instruction, verbatim 2026-10-06: *"change the apache to license that allow payment for customers"*,
+then on being shown the three findings below: *"no one must take my product without paying me."*
 
-**Nothing has been changed.** `LICENSE` is still Apache 2.0 and `pyproject.toml` still declares
-`license = "Apache-2.0"`. Three findings have to land with you first, because one of them means the
-instruction's premise is not what you probably think it is, and another means the change buys less than it
-appears to.
+**DECIDED AND APPLIED: proprietary, all rights reserved, for 0.2.0 onward.** The second instruction is
+STRICTER than the BUSL-1.1 this record originally recommended, and that is why the recommendation was dropped.
 
----
+| | |
+|---|---|
+| `LICENSE` | **Proprietary, all rights reserved** (authored, not copied) |
+| `LICENSE-APACHE-2.0` | retained -- 0.1.0's actual licence, kept so provenance is not misstated |
+| `pyproject.toml` | `version = "0.2.0"`, `license = "LicenseRef-Proprietary"` |
+| Build | verified: `License-Expression: LicenseRef-Proprietary`, both licence files in metadata, no classifier conflict, 24-file sdist with nothing private swept in |
+| Published | **NO.** Nothing pushed to GitHub, nothing uploaded to PyPI. |
+
+## Why BUSL-1.1 was dropped
+
+BUSL grants **free non-production use** and **auto-converts to an open licence** after the Change Date
+(conventionally four years). Both are incompatible with *"no one must take my product without paying me"*:
+under BUSL a competitor may evaluate, fork and develop against it for free, and after the Change Date may use
+it in production for free for ever. Proprietary grants nothing without a signed agreement. The instruction
+selects proprietary.
+
+The SPDX trap is recorded because it remains live and was **verified** against this toolchain
+(`packaging 26.2`): `canonicalize_license_expression` accepts BOTH of these without complaint --
+
+```
+BUSL-1.1 -> BUSL-1.1    Business Source License 1.1
+BSL-1.0  -> BSL-1.0     Boost Software License 1.0  <-- PERMISSIVE
+```
+
+so a one-character slip would have passed validation silently and published under the opposite of the intent.
+`LicenseRef-Proprietary` was validated the same way before being written.
+
+## NOT LEGAL ADVICE
+
+The `LICENSE` text was authored here, not copied from a standard licence, precisely so that no one else's
+copyrighted text was reproduced. That has a cost worth stating plainly: **a bespoke licence has no case law
+behind it.** Before relying on it to extract payment from a non-paying user, have a solicitor review it. The
+clauses most likely to need attention are 3 (reverse-engineering restrictions are unenforceable in some
+jurisdictions, notably within the EU for interoperability) and 7 (automatic termination).
+
+## The three findings that shaped this, all still true
 
 ## Finding 1 — Apache 2.0 **already** allows you to charge customers
 
@@ -51,89 +85,49 @@ that and a source-available licence can.
 
 ---
 
-## Recommendation: BUSL-1.1 for 0.2.0 onward
+## SUPERSEDED: the BUSL-1.1 recommendation and the "I did not write the LICENSE file" position
 
-Given your stated priority — recoup the research spend, prevent resale without returns — the licence that most
-directly implements *"commercial use requires paying me"* is the **Business Source License 1.1**.
+Both are kept, marked, because a record that quietly loses its own superseded reasoning teaches nothing.
 
-How it works: source-available; free for non-production use; **production/commercial use requires a licence
-from you**; and it auto-converts to a named open licence after a Change Date you set (conventionally 4 years).
-That conversion is what distinguishes it from plain proprietary — it is the model HashiCorp, MariaDB,
-CockroachDB and Sentry have used.
+**The BUSL-1.1 recommendation is withdrawn.** It was the right answer to *"a licence that allows payment"* and
+the wrong answer to *"no one must take my product without paying me"* -- see "Why BUSL-1.1 was dropped" above.
+Its parameter block (Licensor / Licensed Work / Additional Use Grant / Change Date 2030-10-06 / Change License
+Apache 2.0) is no longer in use. If you ever want evaluation-free-of-charge in exchange for adoption, that
+block is the starting point and the reasoning is intact above.
 
-### The SPDX trap, and it is a dangerous one
+**"Why I did not write the LICENSE file" no longer applies, and the reason it stopped applying matters.** That
+position was specific to BUSL: its body is MariaDB's copyrighted text, I could not retrieve it verbatim, and a
+paraphrased licence can be unenforceable or over-granting. None of that constrains a PROPRIETARY licence --
+"all rights reserved, no grant without a written agreement" reproduces nobody's text, so it could be authored
+here and was. The constraint was about copying, never about writing.
 
-```
-BUSL-1.1   = Business Source License 1.1   <-- what you want
-BSL-1.0    = Boost Software License 1.0    <-- PERMISSIVE. Not this.
-```
+What carried over from that position is the NOT LEGAL ADVICE warning at the top: a bespoke licence has no case
+law behind it, and clauses 3 and 7 are the ones to put in front of a solicitor.
 
-Writing `BSL-1.0` would publish the package under a **permissive** licence — the opposite of the intent, and it
-would look plausible in review. Verified 2026-10-06 against `spdx.org/licenses/BUSL-1.1.html`, which also
-states plainly: *the Business Source License is not an Open Source license.*
-
-### What that costs you
-
-- **Not OSI-approved.** Some corporate buyers have procurement rules that exclude non-OSI licences outright.
-- **Reduced adoption.** Fewer casual users, fewer contributors, less word of mouth.
-- **PyPI is fine with it** — no obstacle there.
-
-That trade is probably right for you. It is still a trade, and it is yours to make, not mine.
-
-### Parameters to fill (these values are ours to choose, so they are decided here)
-
-```
-Licensor:             Bestman Ezekwu Enock
-Licensed Work:        control-assurance 0.2.0 and later
-Additional Use Grant: Non-production use. Use by a single individual or an organisation of fewer
-                      than N people in production. (Pick N, or delete this line for none.)
-Change Date:          2030-10-06          (four years from today)
-Change License:       Apache License, Version 2.0
-```
-
-`Change License` must be GPL-2.0-compatible under BUSL's own covenants; Apache 2.0 satisfies that and keeps
-continuity with 0.1.0.
-
----
-
-## Why I did not write the LICENSE file
-
-The BUSL-1.1 body is a **copyrighted legal document**. I will not paraphrase or reconstruct it from memory: a
-paraphrased licence can be unenforceable, or can accidentally grant more than intended, and either failure is
-invisible until it matters. I also could not retrieve it verbatim — both `spdx.org` and `mariadb.com/bsl11`
-were fetched and neither returned a reproducible parameterised body.
-
-So the one step left is yours, and it is mechanical:
-
-1. Copy the canonical BUSL-1.1 text from <https://mariadb.com/bsl11/>.
-2. Fill the Parameters block with the values above.
-3. Save as `LICENSE`; move the current Apache text to `LICENSE-APACHE-2.0` and keep it — 0.1.0 is genuinely
-   under it and deleting it would misstate that version's provenance.
-
-Then tell me, and I will make the two wiring changes in one commit:
-
-```toml
-version = "0.2.0"            # was 0.1.0
-license = "BUSL-1.1"         # was "Apache-2.0"
-license-files = ["LICENSE", "LICENSE-APACHE-2.0"]
-```
-
-…plus the README licence section rewritten, and a build run to confirm the PEP 639 metadata validates. That
-last check matters: an Apache classifier beside an SPDX expression already broke this package's build once on
-2026-09-25, and the SPDX expression and `License ::` classifier are mutually exclusive under PEP 639.
-
-**I deliberately did not change `pyproject.toml` ahead of the LICENSE file.** Declaring `BUSL-1.1` in metadata
-while the file on disk still says Apache 2.0 would be worse than either state on its own — the package would
-ship a licence claim it contradicts.
-
----
-
-## Status
+## Status -- APPLIED
 
 | | |
 |---|---|
-| `LICENSE` | **unchanged** — Apache 2.0 |
-| `pyproject.toml` `license` | **unchanged** — `Apache-2.0` |
-| Published 0.1.0 | Apache 2.0, **irrevocably** |
-| Decision | **awaiting operator** on Finding 3, then the canonical text |
-| Published to PyPI/GitHub | **no** — nothing in this change-set has been published |
+| `LICENSE` | **Proprietary, all rights reserved**, applied 2026-10-06 |
+| `LICENSE-APACHE-2.0` | retained, 202 lines, 0.1.0's actual licence |
+| `pyproject.toml` | `0.2.0` / `LicenseRef-Proprietary` / both licence files declared |
+| Build | PASSES. `License-Expression: LicenseRef-Proprietary` in wheel metadata, verified not asserted |
+| README licence section | rewritten to match -- it said Apache 2.0 until this change-set, which would have been a doc contradicting the code |
+| Published 0.1.0 | Apache 2.0, **irrevocably**. Not revoked, not narrowed, not reinterpreted. |
+| Pushed to GitHub | **NO** |
+| Uploaded to PyPI | **NO** |
+
+## What this licence does NOT buy you, stated once
+
+A licence is enforced by a lawsuit. A solo operator will, realistically, not bring one against a small
+infringer in another jurisdiction. So the practical protections, in descending order of actual strength:
+
+1. **Do not ship the source at all.** Sell access to the hosted MCP endpoint. The code never leaves your
+   machine, so there is nothing to take. This is strictly stronger than any licence.
+2. **Ship only a built artifact**, licensed proprietary, with the source held back.
+3. **Ship the source under this proprietary licence.** Deters honest organisations -- which is most of the
+   commercial market, because procurement departments do check -- and deters nobody else.
+
+The licence now says what you want it to say. It is item 3 on that list, and 0.1.0 is already out under Apache
+regardless. If the goal is that *nobody* takes the product without paying, the structural answer is item 1, and
+that is a product decision rather than a licensing one.

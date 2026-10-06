@@ -17,12 +17,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "control-assurance"
-version = "0.1.0"
+version = "0.2.0"
 description = "Prove that a registered safety control can actually fail"
 readme = "README.md"
 requires-python = ">=3.10"
-license = "Apache-2.0"
-license-files = ["LICENSE"]
+license = "LicenseRef-Proprietary"
+license-files = ["LICENSE", "LICENSE-APACHE-2.0"]
 authors = [{ name = "Bestman Ezekwu Enock" }]
 keywords = ["mutation-testing", "controls", "audit", "compliance", "verification"]
 classifiers = [

@@ -252,9 +252,17 @@ test written before they can be proved at all.
 
 ## Licence
 
-**Apache License 2.0.** See [`LICENSE`](LICENSE). Copyright 2026 Bestman Ezekwu Enock.
+**Proprietary. All rights reserved.** Copyright 2026 Bestman Ezekwu Enock. See [`LICENSE`](LICENSE).
 
-You may use, modify and redistribute this, including commercially, provided you keep the notice and state your
-changes. The licence also grants a patent licence from contributors and asks that you not use the author's name
-or marks to endorse your derivative. If you find a control this proves is *not* actually falsifiable, a patch or
-an issue is worth more to the project than a private workaround.
+**Version 0.2.0 and later: no licence is granted by possession.** Obtaining a copy gives you no right to use,
+run, copy, modify, host or redistribute it. Any use requires a current written licence agreement with the
+author specifying scope and fees. Contact the author for licensing.
+
+**Version 0.1.0 is different, and permanently so.** It was published under the Apache License 2.0 and that
+grant is irrevocable: anyone who obtained — or later obtains — 0.1.0 holds Apache 2.0 rights in *that version*
+for ever, including commercial use and redistribution. The text as it applied to 0.1.0 is kept as
+[`LICENSE-APACHE-2.0`](LICENSE-APACHE-2.0) so that version's provenance is not misstated. Nothing in the
+current licence revokes or narrows it.
+
+See [`LICENSING.md`](LICENSING.md) for why this changed, what the change does and does not buy, and the
+alternatives that were considered and rejected.
