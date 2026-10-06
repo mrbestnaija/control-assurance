@@ -187,6 +187,63 @@ rewrote every line ending and then hashed the *text* rather than the bytes, repo
 - **An existence claim is legitimate.** Many controls honestly assert only that something is present, and
   mutating those is theatre. The tool restricts its demand to entries declaring `asserts: behaviour`.
 
+## Use it from an AI client (MCP)
+
+`control_assurance.mcp_server` exposes three tools to any MCP-capable client over stdio. No extra dependency:
+MCP's stdio transport is JSON-RPC 2.0 and the server speaks it directly, so the install footprint stays
+`pyyaml` + `pytest`. Shapes verified against the [2025-06-18 tools spec][mcpspec].
+
+| tool | does | needs a root? |
+|---|---|---|
+| `prove` | mutation-prove registered controls | **yes** |
+| `discover` | scan a repo, emit candidate registrations | **yes** |
+| `check_claim_labels` | check a prose report's claims ledger | no |
+
+### `prove` runs pytest, so roots are allowlisted and the allowlist is empty by default
+
+`prove` copies your tree, applies a mutation and runs pytest on the result. That is code execution driven by a
+path. A server that accepted a free-text `root` would let any connected model run the test suite of any
+directory on the machine — including one it had just written files into. So:
+
+```bash
+export CONTROL_ASSURANCE_MCP_ROOTS=/abs/path/to/repo:/abs/path/to/another
+python -m control_assurance.mcp_server
+```
+
+With no allowlist, `prove` and `discover` refuse every call and say how to fix it. Fail-closed is the only
+defensible default here: an operator who has not yet said which repos may be proved has not implicitly
+authorised all of them. Paths are resolved *before* the comparison, so `..` and symlinks cannot escape.
+
+`check_claim_labels` is exempt because it takes report **text**, not a path — it has no filesystem surface to
+confine. Check the wiring without serving:
+
+```bash
+python -m control_assurance.mcp_server --print-roots
+```
+
+### Client config
+
+```json
+{
+  "mcpServers": {
+    "control-assurance": {
+      "command": "python",
+      "args": ["-m", "control_assurance.mcp_server"],
+      "env": { "CONTROL_ASSURANCE_MCP_ROOTS": "/abs/path/to/repo" }
+    }
+  }
+}
+```
+
+### No metering, and therefore not network-ready
+
+There is **no API key, no usage counter and no billing hook** — a test asserts their absence via AST, so a
+later edit cannot add one silently. This server is built for a **local, trusted** client. Do not expose it to
+untrusted callers over a network: without metering or authentication, `prove` is an unauthenticated
+code-execution endpoint, and the root allowlist limits *where* it runs, not *who* may run it.
+
+[mcpspec]: https://modelcontextprotocol.io/specification/2025-06-18/server/tools
+
 ## The authors' own coverage
 
 Published because a tool whose authors will not show their own number should not be trusted with yours. On the
