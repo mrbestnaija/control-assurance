@@ -250,6 +250,18 @@ Published because a tool whose authors will not show their own number should not
 originating project: **4 of 22** active behaviour claims are mutation-proved. The other 18 each need a falsifying
 test written before they can be proved at all.
 
+## Commercial `0.2.1` Edition & Pre-Audit Assurance Sprint
+
+Teams needing CI/CD PR merge enforcement, auditor-ready verification dossiers, or hands-on falsifier engineering can adopt the commercial `0.2.1` release (operated by **BEJJ Enterprise**, 100% air-gapped, zero external telemetry):
+
+- **Product & Interactive Examples:** https://control-assurance.pages.dev
+- **Live Sample Dossier & SARIF Output:** https://control-assurance.pages.dev/sample-dossier/
+- **Unvarnished Quant Case Study (`89/89` execution guards + verbatim `FAIL` empirical claims):** https://control-assurance.pages.dev/case-study/
+- **Pre-Audit Assurance Sprint (`$4,500`, 5-day fixed scope — top 10 critical controls + CI SARIF gate + 6 months Team CI):** [Book 30-min Scope Call](https://cal.com/bestman-ezekwu-enock-gccizm/pre-audit-assurance-sprint)
+- **Team CI (`$299/mo` — GitHub Actions `SARIF 2.1.0`, `init-ci`, `--dossier`, signed offline `.whl` + multi-seat `CA2` key):** [Subscribe via Polar.sh](https://buy.polar.sh/polar_cl_dMiPecxW5VLypabQL2V9SHXQZwdug65HJNNAs2C7IfL)
+- **Core (`$99/mo` — single-seat local `--dossier`, MCP Verification Console, signed offline `CA2` key):** [Subscribe via Polar.sh](https://buy.polar.sh/polar_cl_TUX6LIsdgh321bp4leQw7JLIhcD7ICLaHAZmq2Ow8uV)
+- **Enterprise Invoicing / Scoping Inquiries:** `csgtmalice@protonmail.ch`
+
 ## Licence
 
 **Proprietary. All rights reserved.** Copyright 2026 Bestman Ezekwu Enock. See [`LICENSE`](LICENSE).
